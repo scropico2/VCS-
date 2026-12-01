@@ -108,3 +108,85 @@ for (const t of temps) {
 }
 
 console.log("Didziausia yra: " + max + " / o maziausia yra: " + min);
+
+// 3.4
+
+const prices = [10, 20, 5, 40];
+
+for (let i = 0; i < prices.length; i++) {
+  prices[i] = prices[i] * 2;
+}
+
+console.log(prices);
+
+// 4.1. //4.2
+/*
+const newNames = ["Ona", "Jonas", "Rūta", "Lina"];
+
+const name = prompt("Koks jūsų vardas?");
+const index = newNames.indexOf(name);
+
+if (index > -1) {
+  console.log("Yra sarase, jo indeksas:" + index);
+} else {
+  console.log("Sarase nera");
+}
+
+console.log(newNames.includes("Rūta"));
+console.log(newNames.includes("ruta"));
+console.log(newNames.indexOf("Lina"));
+console.log(newNames.indexOf("Tomas"));
+*/
+
+// 4.3
+
+const thoseNumbers = [10, 20, 30, 40, 50];
+console.log(thoseNumbers.slice(1, 3));
+console.log(thoseNumbers.slice(2));
+console.log(thoseNumbers.slice(-2));
+console.log(thoseNumbers.slice(0, 1));
+console.log(thoseNumbers);
+
+// 4.4
+
+const freshFruits = ["obuolys", "kriause", "slyva", "citrina"];
+const index = freshFruits.indexOf("kriause");
+freshFruits.splice(index, 1);
+console.log(freshFruits);
+console.log(freshFruits.indexOf("kriause"));
+freshFruits.splice(1, 0, "persikas");
+console.log(freshFruits);
+
+//5.1
+
+const currentUsers = ["Simas", "Ema", "Migle"];
+
+console.log(currentUsers.join(", "));
+console.log(currentUsers.join(" | "));
+console.log(currentUsers.join(""));
+console.log(currentUsers.join());
+
+//5.2
+console.log("raudona,zalia,melyna".split(","));
+console.log("Labas rytas".split(" "));
+console.log("ona".split(""));
+console.log("2026-11-18".split("-"));
+
+//5.3
+/*
+const sentence = prompt("Irasykite savo geidziama teksta:");
+let words = sentence.split(" ");
+
+console.log("Zodziu: " + words.length + " / Paskutinis:  " + words[words.length - 1]);
+*/
+// 5.4
+
+const sameWord = prompt("Iveskite zodi:");
+const lower = sameWord.toLowerCase();
+const reversed = lower.split("").reverse().join("");
+
+if (lower === reversed) {
+  console.log("Taip");
+} else {
+  console.log("Ne");
+}
