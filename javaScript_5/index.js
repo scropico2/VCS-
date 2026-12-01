@@ -180,7 +180,7 @@ let words = sentence.split(" ");
 console.log("Zodziu: " + words.length + " / Paskutinis:  " + words[words.length - 1]);
 */
 // 5.4
-
+/*
 const sameWord = prompt("Iveskite zodi:");
 const lower = sameWord.toLowerCase();
 const reversed = lower.split("").reverse().join("");
@@ -190,3 +190,100 @@ if (lower === reversed) {
 } else {
   console.log("Ne");
 }
+*/
+// 6.1
+
+function sumOf(numbers) {
+  let sum = 0;
+
+  for (const num of numbers) {
+    sum += num;
+  }
+  return sum;
+}
+
+function maxOf(numbers) {
+  let max = numbers[0];
+
+  for (const num of numbers) {
+    if (num > max) {
+      max = num;
+    }
+  }
+  return max;
+}
+
+console.log(sumOf([1, 2, 3]));
+console.log(sumOf([10, -4, 7]));
+console.log(sumOf([]));
+console.log(maxOf([(3, 9, 2)]));
+console.log(maxOf([(-5, -3, -9)]));
+console.log(maxOf([]));
+
+// 6.2
+
+function onlyAbove(numbers, limit) {
+  const result = [];
+
+  for (const n of numbers) {
+    if (n > limit) {
+      result.push(n);
+    }
+  }
+
+  return result;
+}
+
+console.log(onlyAbove([5, 12, 8, 20], 10));
+console.log(onlyAbove([30, 25, 9, 8], 10));
+console.log(onlyAbove([1, 2, 4, 5], 10));
+console.log(onlyAbove([3, 9, 4, 11, 7], 5));
+
+//6.3
+
+/*
+
+function addHundred(list) {
+  list.push(100);
+}
+
+const c = [1, 2];
+addHundred(c);
+console.log(c);
+*/
+
+function addHundred(list) {
+  const copy = list.slice();
+  copy.push(100);
+  return copy;
+}
+
+const c = [1, 2];
+const d = addHundred(c);
+
+console.log(c);
+console.log(d);
+
+// 7.1
+// had to change the <=
+const greatFruits = ["obuolys", "kriaušė", "slyva"];
+
+for (let i = 0; i < greatFruits.length; i++) {
+  console.log(greatFruits[i]);
+}
+
+// 7.2
+const names = ["Ona", "Jonas", "Rūta"];
+
+console.log(`Vardų skaičius: ${names.length}`);
+
+// 7.3
+
+const original = ["Ona", "Jonas"];
+
+const withRuta = original.concat("Rūta");
+const withLina = withRuta.concat("Lina");
+
+console.log(withRuta);
+console.log(withLina); // ["Ona", "Jonas", "Rūta", "Lina"]
+console.log(original); // ["Ona", "Jonas"] (unchanged)
