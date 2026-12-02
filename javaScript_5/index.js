@@ -287,3 +287,5 @@ const withLina = withRuta.concat("Lina");
 console.log(withRuta);
 console.log(withLina); // ["Ona", "Jonas", "Rūta", "Lina"]
 console.log(original); // ["Ona", "Jonas"] (unchanged)
+
+// 7.4
