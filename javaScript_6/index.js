@@ -219,6 +219,7 @@ console.log(`Viso: ${total}`);
 
 // 6.2
 
+/*
 const marks = [7, 3, 9, 5, 2, 8];
 
 const passed = marks.filter((p) => p >= 5);
@@ -232,3 +233,85 @@ if (passed.length === 0) {
   console.log(`Išlaikė: ${passed.length}`);
   console.log(`Vidurkis: ${average.toFixed(2)}`);
 }
+
+*/
+
+// 6.3
+/*
+
+const word = prompt("Koks jusu butu sakinys siuo atveju ?")
+  .split(" ")
+  .filter((w) => w !== "");
+
+const title = word.map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+
+console.log(`Zodziu: ${word.length}`);
+console.log(title);
+
+*/
+
+// 6.4
+/*
+
+const prices = [1.2, 0.9, 4.5, 0.4];
+const amounts = [2, 3, 1, 10];
+
+const costs = prices.map((p, i) => p * amounts[i]);
+const total = costs.reduce((sum, c) => sum + c, 0);
+
+console.log(costs);
+console.log(`I viso: ${total.toFixed(2)} eur`);
+
+*/
+
+// 7.1
+
+/*
+const prices = [100, 200, 300];
+
+const withVat = prices.map((p) => p * 1.21);
+
+console.log(withVat);
+*/
+
+// 7.2
+/*
+
+const scores = [100, 25, 5, 40];
+
+scores.sort((a, b) => a - b);
+
+console.log(scores);
+*/
+
+// 7.3
+
+/* 
+
+const names = ["Ona", "Jonas", "Rūta"];
+const longName = names.find((n) => n.length > 6);
+if (longName === undefined) {
+  console.log("Tokio vardo nera!");
+} else {
+  console.log(longName.toUpperCase());
+}
+
+*/
+
+//7.4
+
+/*
+
+const prices = [30, 10, 20];
+const sorted = prices.slice().sort((a, b) => a - b);
+
+console.log(`Originalas: ${prices.join(", ")}`);
+console.log(`Išrikiuota: ${sorted.join(", ")}`);
+
+*/
+// 7.5
+const prices = [5, 12, 8, 20, 3];
+
+const higher = prices.filter((p) => p > 7);
+
+console.log(higher);
