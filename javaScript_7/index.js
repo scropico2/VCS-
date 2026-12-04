@@ -262,7 +262,59 @@ console.log(JSON.stringify(student));
 */
 
 // 7.1
+/*
+
 const product = { name: "duona", price: 1.2, amount: 3 };
 const field = prompt("Kurią savybę rodyti?");
 
 console.log(`${field}: ${product[field]}`);
+
+*/
+
+// 7.2
+
+/*
+
+const student = { name: "Ona", grades: [8, 9, 10] };
+const sum = student.grades.reduce((total, g) => total + g, 0);
+const average = sum / student.grades.length;
+
+console.log(`Studentas: ${student.name}, vidurkis: ${average}`);
+*/
+// 7.3
+
+/*
+
+const students = [
+  { name: "Ona", address: { city: "Vilnius" } },
+  { name: "Jonas" },
+  { name: "Rūta", address: { city: "Kaunas" } },
+];
+
+for (const s of students) {
+  if (s.address === undefined) {
+    console.log(`${s.name}: miestas nezinomas`);
+  } else {
+    console.log(`${s.name}: ${s.address.city}`);
+  }
+}
+ */
+
+//7.4
+
+const cart = {
+  price: 2,
+  amount: 3,
+  total: function () {
+    return this.price * this.amount;
+  },
+};
+
+console.log(cart.total());
+
+// 7.5
+
+const text = '{"name": "Ona", "age": 30}';
+const user = JSON.parse(text);
+
+console.log(user.name);
