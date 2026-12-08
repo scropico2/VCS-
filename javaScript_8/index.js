@@ -170,6 +170,8 @@ console.log(greet(undefined, "..."));
 
 // 4.2
 
+/*
+
 function sum(...numbers) {
   return numbers.reduce((total, n) => total + n, 0);
 }
@@ -195,3 +197,144 @@ const [first, ...others] = list;
 
 console.log(safeUser);
 console.log(first, others);
+*/
+
+//5.1
+/*
+
+const students = [
+  { name: "Ona", address: { city: "Vilnius" } },
+  { name: "Jonas" },
+  { name: "Tomas", address: { city: "Kaunas" } },
+  { name: "Rūta", address: null },
+];
+
+for (const student of students) {
+  console.log(`${student.name}: ${student.address?.city ?? "nežinomas"}`);
+}
+
+// 5.2
+
+function getVolume(settings) {
+  return settings.volume ?? 60;
+}
+
+console.log(getVolume({ volume: 0 }));
+console.log(getVolume({}));
+console.log(getVolume({ volume: 80 }));
+console.log(getVolume({ volume: null }));
+
+// 5.3
+const user = { name: "Ona", score: 0, tags: null };
+
+console.log(user.score ?? 10); // 0
+console.log(user.score || 10); // 10
+console.log(user.name ?? "anonimas"); // "ona"
+console.log(user.tags ?? "nėra"); // nera
+console.log(user.tags?.length ?? 0); // 0
+console.log(user.nick?.toUpperCase()); // undefined
+
+
+*/
+
+// 5.4
+
+/*
+
+const empty = [];
+const filled = [{ name: "Ona" }];
+const dog = {
+  name: "Reksas",
+  speak() {
+    return "Au!";
+  },
+};
+const fish = { name: "Nemo" };
+const kid = { marks: [7, 8, 9] };
+const guest = {};
+
+console.log(empty[0]?.name);
+console.log(filled[0]?.name);
+console.log(dog.speak?.());
+console.log(fish.speak?.());
+console.log(kid.marks?.[2]);
+console.log(guest.marks?.[2]);
+*/
+
+// 6.1
+/*
+
+function makeProduct(name, price) {
+  const id = 7;
+  return { id, name, price };
+}
+console.log(makeProduct("duona", 1.2));
+
+// 6.2
+const counter = {
+  value: 0,
+  increase() {
+    this.value = this.value + 1;
+  },
+  reset() {
+    this.value = 0;
+  },
+};
+
+counter.increase();
+counter.increase();
+console.log(counter.value);
+counter.reset();
+console.log(counter.value);
+
+// 6.3
+const base = { a: 1 };
+function setField(obj, key, value) {
+  return { ...obj, [key]: value };
+}
+
+console.log(setField(base, "a", 5)); // the later one rewrites the first one
+
+console.log(setField(base, "b", 2));
+console.log(setField({}, "color", "ruda"));
+
+*/
+
+// 7.1
+/*
+
+const user = { name: "Ona" };
+const { city = "Nežinomas" } = user.profile ?? {};
+console.log(city);
+
+// 7.2
+
+const original = { name: "Ona", address: { city: "Vilnius" } };
+const copy = structuredClone(original);
+copy.address.city = "Kaunas";
+console.log(original.address.city);
+console.log(copy.address.city);
+
+// 7.3
+
+function getDiscount(order) {
+  return order.discount ?? 10;
+}
+console.log(getDiscount({ discount: 25 }));
+console.log(getDiscount({ discount: 0 }));
+console.log(getDiscount({}));
+
+// 7.4
+const product = { name: "duona", price: 1.2 };
+const sale = { ...product, price: 0.9 };
+console.log(sale);
+
+*/
+
+// 7.5
+/*
+
+const product = { name: "duona", price: 1.2 };
+const { name, price } = product;
+console.log(name, price);
+*/
