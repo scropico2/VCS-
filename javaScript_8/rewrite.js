@@ -39,20 +39,18 @@ const newOrder = addItem(order, "Grybai");
 console.log(newOrder.items); // dasisdeda prie turimo
 console.log(order.items); // orginalas islieka
 
-/*
-
-function describe(order) {
-  var name = order.customer.name;
-  var total = 0;
-
-  for (var i = 0; i < order.items.length; i++) {
-    total = total + order.items[i].price * order.items[i].amount;
-  }
-
-  return "Užsakymas " + order.id + " (" + name + "): " + total.toFixed(2) + " €" + (order.express ? " [skubus]" : "");
+function describe({ id, customer: { name }, items, express }) {
+  const total = items.reduce((sum, { price, amount }) => sum + price * amount, 0);
+  return `Užsakymas ${id} (${name}): ${total.toFixed(2)} eur`;
 }
 
-var order = createOrder(1, customer, items, { express: true });
-var plain = createOrder(2, { name: "Jonas" }, items);
-var bigger = addItem(plain, { name: "sūris", price: 4.5, amount: 1 });
-*/
+const order2 = {
+  id: 4,
+  customer: { name: "Remigijus" },
+  items: [
+    { name: "Alus", price: 4, amount: 3 },
+    { name: "Saldainiai", price: 2.6, amount: 7 },
+  ],
+  express: false,
+};
+console.log(describe(order2));
