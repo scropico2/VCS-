@@ -19,15 +19,16 @@ function cityOf(order) {
 console.log(cityOf({ customer: { address: { city: "Vilnius" } } }));
 console.log(cityOf({}));
 
-/*
-
 function mostExpensive(items) {
-  var prices = items.map(function (item) {
+  const prices = items.map(function (item) {
     return item.price;
   });
 
-  return Math.max.apply(null, prices);
+  return Math.max(...prices);
 }
+console.log(mostExpensive(items));
+
+/*
 
 function addItem(order, item) {
   var copy = Object.assign({}, order);
