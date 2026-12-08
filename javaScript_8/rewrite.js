@@ -13,14 +13,13 @@ const order = createOrder(1, "Simas", ["Miltai"]);
 console.log(order.items[0]);
 console.log(createOrder(2, "Jonas", ["Pienas"], { express: true, note: "greitai" }));
 
-/*
 function cityOf(order) {
-  if (order.customer && order.customer.address && order.customer.address.city) {
-    return order.customer.address.city;
-  }
-
-  return "nežinomas";
+  return order.customer?.address?.city ?? "nežinomas";
 }
+console.log(cityOf({ customer: { address: { city: "Vilnius" } } }));
+console.log(cityOf({}));
+
+/*
 
 function mostExpensive(items) {
   var prices = items.map(function (item) {
