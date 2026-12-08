@@ -28,14 +28,18 @@ function mostExpensive(items) {
 }
 console.log(mostExpensive(items));
 
-/*
-
 function addItem(order, item) {
-  var copy = Object.assign({}, order);
-  copy.items = order.items.concat([item]);
-
-  return copy;
+  return {
+    ...order,
+    items: [...order.items, item],
+  };
 }
+
+const newOrder = addItem(order, "Grybai");
+console.log(newOrder.items); // dasisdeda prie turimo
+console.log(order.items); // orginalas islieka
+
+/*
 
 function describe(order) {
   var name = order.customer.name;
