@@ -64,3 +64,13 @@ const withNote = createOrder(5, "John", ["Gerimai"], { note: "greitai" });
 console.log(withNote);
 console.log(withoutNote(withNote));
 console.log(withNote.note);
+
+function changeAmount(order, name, amount) {
+  return { ...order, items: order.items.map((item) => (item.name === name ? { ...item, amount } : item)) };
+}
+
+const changed = changeAmount(order2, "Alus", 10);
+
+console.log(changed.items);
+console.log(order2.items[0].amount);
+console.log(describe(changed));
