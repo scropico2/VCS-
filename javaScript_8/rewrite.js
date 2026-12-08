@@ -54,3 +54,13 @@ const order2 = {
   express: false,
 };
 console.log(describe(order2));
+
+function withoutNote(order) {
+  const { note, ...rest } = order;
+  return rest;
+}
+
+const withNote = createOrder(5, "John", ["Gerimai"], { note: "greitai" });
+console.log(withNote);
+console.log(withoutNote(withNote));
+console.log(withNote.note);
