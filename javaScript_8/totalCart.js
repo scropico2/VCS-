@@ -24,5 +24,24 @@ const result = addItem(cart, { id: 1, name: "duona", price: 1.2, amount: 3 });
 console.log(addItem(cart, { id: 1, name: "Batai", price: 1.2, amount: 3 }));
 console.log(result[0].amount);
 const result2 = addItem(cart, { id: 3, name: "sūris", price: 4.5, amount: 1 });
-cons;
+
 console.log(result2.length);
+
+function removeItem(list, id) {
+  return list.filter((product) => product.id !== id);
+}
+
+function setAmount(list, id, amount) {
+  if (amount <= 0) {
+    return removeItem(list, id);
+  }
+  return list.map((product) => (product.id === id ? { ...product, amount: amount } : product));
+}
+
+console.log(total(cart).toFixed(2)); // 3.30
+console.log(cart.length); // 2
+console.log(addItem(cart, { id: 1, name: "Batai", price: 1.2, amount: 3 })[0].amount); // 5
+console.log(addItem(cart, { id: 3, name: "sūris", price: 4.5, amount: 1 }).length); // 3
+console.log(setAmount(cart, 2, 0).length); // 1
+console.log(setAmount(cart, 1, 7)[0].amount); // 7
+console.log(cart[0].amount); // 2
