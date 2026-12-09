@@ -22,6 +22,10 @@ function label({ title, year, ratings }) {
 console.log(label(movies[0]));
 console.log(label(movies[1]));
 
+for (const movie of movies) {
+  console.log(label(movie));
+}
+
 /// old code!
 
 /*
