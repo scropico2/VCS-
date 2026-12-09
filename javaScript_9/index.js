@@ -158,3 +158,63 @@
 // }
 // console.log(line);
 // console.log(`${"Viso:".padEnd(10, ".")} ${sum.toFixed(2).padStart(6)} eur`);
+
+// 4.1
+
+// console.log(Number("42px"));
+// console.log(parseInt("42px"));
+// console.log(Number("  7  "));
+// console.log(Number(""));
+// console.log(Number("3,5"));
+// console.log("5" + 3);
+// console.log("5" - 3);
+// console.log(0.1 + 0.2 === 0.3);
+// console.log(Math.round(2.5), Math.round(-2.5));
+
+// 4.2
+
+// function parsePrice(text) {
+//   const clean = text.replace("€", "").replace(",", ".").trim();
+//   if (clean === "" || Number.isNaN(Number(clean))) {
+//     return null;
+//   }
+//   return Number(clean);
+// }
+
+// console.log(parsePrice("12,50€"));
+// console.log(parsePrice("abc"));
+// console.log(parsePrice(" 3 €  "));
+
+// 4.3
+
+// function roundTo(value, digits) {
+//   return Number(value.toFixed(digits));
+// }
+
+// console.log(roundTo(3.14159, 2));
+// console.log(roundTo(0.1 + 0.2, 1));
+// console.log(roundTo(1234.5678, 1));
+// console.log(roundTo(7, 2));
+
+// // 4.4
+
+// function formatPrice(value) {
+//   return value.toLocaleString("lt-LT", { style: "currency", currency: "EUR" });
+// }
+
+// console.log(formatPrice(12.5));
+// console.log(formatPrice(1234567.891));
+// console.log(formatPrice(0));
+// console.log(formatPrice(0.5));
+
+//5.1
+const d = new Date(2026, 11, 10);
+
+console.log(d.getFullYear());
+console.log(d.getMonth());
+console.log(d.getDate());
+console.log(d.getDay());
+console.log(new Date(2026, 0, 31).getMonth() + 1);
+console.log(new Date(2026, 12, 1).getFullYear());
+console.log(new Date("labas").getTime());
+console.log(d < new Date(2026, 11, 11));
