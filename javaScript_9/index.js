@@ -91,11 +91,70 @@
 
 // 2.4
 
-function splitDate(text) {
-  const [year, month, day] = text.split("-").map(Number);
-  return { year, month, day };
-}
+// function splitDate(text) {
+//   const [year, month, day] = text.split("-").map(Number);
+//   return { year, month, day };
+// }
 
-console.log(splitDate("2026-12-10"));
-console.log(splitDate("1999-01-05").month);
-console.log(splitDate("2000-02-29").day);
+// console.log(splitDate("2026-12-10"));
+// console.log(splitDate("1999-01-05").month);
+// console.log(splitDate("2000-02-29").day);
+
+// 3.1
+
+// function isEmail(raw) {
+//   const parts = raw.trim().toLowerCase().split("@");
+//   return parts.length === 2 && parts[0] !== "" && parts[1].includes(".");
+// }
+
+// console.log(isEmail("simas@gmail.com"));
+// console.log(isEmail("s@@@mail.lt"));
+// console.log(isEmail("    JONAS@MAIL.lt"));
+
+// 3.2
+
+// function capitalize(word) {
+//   return word.slice(0, 1).toUpperCase() + word.slice(1).toLowerCase();
+// }
+
+// function titleCase(text) {
+//   return text.trim().split(" ").map(capitalize).join(" ");
+// }
+
+// console.log(titleCase("ona petrauskaite"));
+
+// console.log(titleCase("JONAS JONAITIS"));
+// console.log(titleCase("Ąžuolas Šimkus"));
+
+// // 3.3
+
+// function formatTime(hours, minutes) {
+//   const h = String(hours).padStart(2, "0");
+//   const m = String(minutes).padStart(2, "0");
+//   return `${h}:${m}`;
+// }
+
+// console.log(formatTime(9, 5));
+// console.log(formatTime(18, 30));
+// console.log(formatTime(0, 0));
+// console.log(formatTime(7, 45));
+
+// 3.4
+
+// const items = [
+//   ["Duona", 1.2],
+//   ["Pienas", 0.9],
+//   ["Sūris", 4.5],
+// ];
+
+// const line = "=".repeat(18);
+// let sum = 0;
+
+// console.log(line);
+
+// for (const [name, price] of items) {
+//   console.log(`${name.padEnd(10, ".")} ${price.toFixed(2).padStart(6)}eur`);
+//   sum += price;
+// }
+// console.log(line);
+// console.log(`${"Viso:".padEnd(10, ".")} ${sum.toFixed(2).padStart(6)} eur`);
