@@ -1,6 +1,6 @@
 const movies = [
   { title: "Matrica", year: 1999, ratings: [9, 8, 10] },
-  { title: "Šrekas", year: 2001, ratings: [] },
+  { title: "Šrekas", year: 2001, ratings: [2, 9, 10] },
   { title: "Titanikas", year: 1997 },
 ];
 
@@ -14,6 +14,13 @@ function average(list = []) {
 }
 
 console.log(average(movies[0].ratings));
+
+function label({ title, year, ratings }) {
+  return `${title} ${year}:  ${average(ratings).toFixed(1)}`;
+}
+
+console.log(label(movies[0]));
+console.log(label(movies[1]));
 
 /// old code!
 
