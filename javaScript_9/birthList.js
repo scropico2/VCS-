@@ -11,6 +11,10 @@ const raw = [
   { name: "tomas", birth: "2001-01-05" },
 ];
 
+function capitalize(word) {
+  return word.slice(0, 1).toUpperCase() + word.slice(1).toLowerCase();
+}
+
 function titleCase(text) {
   return text.trim().split(" ").map(capitalize).join(" ");
 }
@@ -26,6 +30,14 @@ function parseDate(text) {
   if (parts.length !== 3 || parts.some(Number.isNaN)) {
     return null;
   }
+
+  const [year, month, day] = parts;
+  const date = new Date(year, month - 1, day);
+
+  if (date.getFullYear() !== year || date.getMonth() + 1 !== month || date.getDate() !== day) {
+    return null;
+  }
+  return date;
 }
 function calcAge(birth, today) {
   let age = today.getFullYear() - birth.getFullYear();
@@ -56,3 +68,75 @@ function yearsText(n) {
 
 console.log(raw.length);
 console.log(formatDate(today));
+
+function cleanPerson(entry) {
+  return {
+    name: titleCase(entry.name),
+    birth: parseDate(entry.birth),
+  };
+}
+
+const people = raw.map(cleanPerson);
+
+// console.log(people[0].name);
+// console.log(people[2].birth);
+// console.log(people[1].name);
+// console.log(formatDate(people[3].birth));
+
+function describe(person, today) {
+  const { name, birth } = person;
+  if (birth === null) {
+    return `${name}: neteisinga gimimo data`;
+  }
+  const age = calcAge(birth, today);
+  const days = daysUntilBirthday(birth, today);
+  const base = `${name} (${formatDate(birth)}), ${yearsText(age)}`;
+  if (days === 0) {
+    return `${base}, siandien!`;
+  }
+  return `${base}, uz. ${days} d.`;
+}
+
+// console.log(describe(people[0], today));
+// console.log(describe(people[3], today));
+// console.log(describe(people[2], today));
+// console.log(describe(people[4], today));
+// console.log(describe(people[5], today));
+
+function sortByBirthday(list, today) {
+  return list
+    .filter((person) => person.birth !== null)
+    .sort((a, b) => daysUntilBirthday(a.birth, today) - daysUntilBirthday(b.birth, today));
+}
+
+function averageAge(list, today) {
+  const valid = list.filter((person) => person.birth !== null);
+  if (valid.length === 0) {
+    return 0;
+  }
+  const sum = valid.reduce((total, person) => total + calcAge(person.birth, today), 0);
+  return Number((sum / valid.length).toFixed(1));
+}
+
+// console.log(sortByBirthday(people, today)[0].name);
+// console.log(sortByBirthday(people, today)[4].name);
+// console.log(sortByBirthday(people, today).length);
+// console.log(people.length);
+// console.log(people[0].name);
+
+// console.log(averageAge(people, today));
+// console.log(averageAge(people.slice(0, 2), today));
+// console.log(averageAge([people[3]], today));
+// console.log(averageAge([people[2]], today));
+
+const sorted = sortByBirthday(people, today);
+const invalid = people.filter((person) => person.birth === null);
+const all = [...sorted, ...invalid];
+
+console.log(`Artimiausi gimtadieniai nuo ${formatDate(today)}`);
+
+for (const person of all) {
+  console.log(describe(person, today));
+}
+
+console.log(`Vidutinis amžius: ${averageAge(people, today)}`);
