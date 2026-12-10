@@ -327,20 +327,63 @@
 
 // 6.4
 
-function yearsText(n) {
-  const lastDigit = n % 10;
-  const lastTwo = n % 100;
+// function yearsText(n) {
+//   const lastDigit = n % 10;
+//   const lastTwo = n % 100;
 
-  if (lastDigit === 0 || (lastTwo >= 11 && lastTwo <= 19)) {
-    return n + " metų";
-  }
-  return n + " metai";
-}
+//   if (lastDigit === 0 || (lastTwo >= 11 && lastTwo <= 19)) {
+//     return n + " metų";
+//   }
+//   return n + " metai";
+// }
 
-console.log(yearsText(1));
-console.log(yearsText(5));
-console.log(yearsText(10));
-console.log(yearsText(12));
-console.log(yearsText(21));
-console.log(yearsText(30));
-console.log(yearsText(111));
+// console.log(yearsText(1));
+// console.log(yearsText(5));
+// console.log(yearsText(10));
+// console.log(yearsText(12));
+// console.log(yearsText(21));
+// console.log(yearsText(30));
+// console.log(yearsText(111));
+
+// 7.1
+
+// const a = 7; // both were strings
+// const b = 9;
+// const average = (a + b) / 2;
+// console.log(average);
+
+// console.log(typeof a);
+
+// // 7.2
+
+// const text = "2026-11-25"; // fixed the number cuz month starts from 0
+// const [year, month, day] = text.split("-");
+// const date = new Date(year, month, day);
+// console.log(date.toLocaleDateString("lt-LT"));
+
+// 7.3
+
+// const phone = "+370 600 12345";
+// const clean = phone.replaceAll(" ", ""); // tik su replace(), pakeisi tik pirma , su replacAll visus ..
+// console.log(clean);
+// console.log(clean.length);
+
+// // 7.4
+
+// // const input = "";
+// const value = Number(input);
+// if (input.trim() === "" || Number.isNaN(value)) {
+//   console.log("Įvesk skaičių");
+// } else {
+//   console.log(`Kvadratas: ${value * value}`);
+// }
+
+// // 7.5
+
+// const d = new Date(2026, 11, 10);
+
+// const year = d.getFullYear();
+// const month = String(d.getMonth() + 1).padStart(2, "0");
+// const date = String(d.getDate()).padStart(2, "0");
+
+// console.log(`${year}-${month}-${date}`);
