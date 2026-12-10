@@ -207,14 +207,140 @@
 // console.log(formatPrice(0));
 // console.log(formatPrice(0.5));
 
-//5.1
-const d = new Date(2026, 11, 10);
+// //5.1
+// const d = new Date(2026, 11, 10);
 
-console.log(d.getFullYear());
-console.log(d.getMonth());
-console.log(d.getDate());
-console.log(d.getDay());
-console.log(new Date(2026, 0, 31).getMonth() + 1);
-console.log(new Date(2026, 12, 1).getFullYear());
-console.log(new Date("labas").getTime());
-console.log(d < new Date(2026, 11, 11));
+// console.log(d.getFullYear());
+// console.log(d.getMonth());
+// console.log(d.getDate());
+// console.log(d.getDay());
+// console.log(new Date(2026, 0, 31).getMonth() + 1);
+// console.log(new Date(2026, 12, 1).getFullYear());
+// console.log(new Date("labas").getTime());
+// console.log(d < new Date(2026, 11, 11));
+
+// 5.2
+
+// const dec10 = new Date(2026, 11, 10);
+// const jan1 = new Date(2027, 0, 1);
+// const mar28 = new Date(2026, 2, 28);
+// const mar30 = new Date(2026, 2, 30);
+
+// function daysBetween(from, to) {
+//   return Math.round((to - from) / 86400000);
+// }
+
+// console.log(daysBetween(dec10, jan1));
+// console.log(daysBetween(mar28, mar30));
+// console.log(daysBetween(jan1, dec10));
+
+//5.3
+
+// const dec10 = new Date(2026, 11, 10);
+// const feb20 = new Date(2026, 1, 20);
+
+// function addDays(date, days) {
+//   const result = new Date(date);
+//   result.setDate(result.getDate() + days);
+//   return result;
+// }
+
+// console.log(addDays(dec10, 30).toLocaleDateString("lt-LT"));
+// console.log(addDays(dec10, -10).toLocaleDateString("lt-LT"));
+// console.log(addDays(feb20, 10).toLocaleDateString("lt-LT"));
+// console.log(addDays(dec10).toLocaleDateString("lt-LT"));
+
+// //5.4
+
+// const dec10 = new Date(2026, 11, 10);
+// const jan5 = new Date(2026, 0, 5);
+// const sep30 = new Date(2027, 8, 30);
+
+// function formatDate(date) {
+//   const day = String(date.getDate()).padStart(2, "0");
+//   const month = String(date.getMonth() + 1).padStart(2, "0");
+//   const year = date.getFullYear();
+//   return `${day}.${month}.${year}`;
+// }
+
+// console.log(formatDate(sep30));
+// console.log(formatDate(jan5));
+
+//6.1
+
+// function parseDate(text) {
+//   const parts = text.trim().split("-").map(Number);
+//   if (parts.length !== 3 || parts.some(Number.isNaN)) {
+//     return null;
+//   }
+
+//   const [year, month, day] = parts;
+//   const date = new Date(year, month - 1, day);
+
+//   //pretrier-ignore
+
+//   if (date.getFullYear() !== year || date.getMonth() + 1 !== month || date.getDate() !== day) {
+//     return null;
+//   }
+//   return date;
+// }
+
+// console.log(parseDate("2001-05-17").getFullYear());
+// console.log(parseDate("2026-02-30"));
+
+//6.2
+
+// const birth = new Date(2001, 4, 17);
+
+// function calcAge(birth, today) {
+//   let age = today.getFullYear() - birth.getFullYear();
+//   const monthDiff = today.getMonth() - birth.getMonth();
+//   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+//     age--;
+//   }
+//   return age;
+// }
+
+// console.log(calcAge(birth, new Date(2026, 4, 16)));
+// console.log(calcAge(birth, new Date(2026, 4, 17)));
+// console.log(calcAge(birth, birth));
+
+//6.3
+
+// const birth = new Date(2001, 4, 17);
+
+// function daysUntilBirthday(birth, today) {
+//   let next = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
+
+//   if (next < today) {
+//     next = new Date(today.getFullYear() + 1, birth.getMonth(), birth.getDate());
+//   }
+//   const diff = next - today;
+//   return Math.round(diff / 86400000);
+// }
+
+// console.log(daysUntilBirthday(birth, new Date(2026, 4, 16)));
+// console.log(daysUntilBirthday(birth, new Date(2026, 4, 17)));
+// console.log(daysUntilBirthday(birth, new Date(2026, 4, 18)));
+// console.log(daysUntilBirthday(birth, new Date(2026, 11, 10)));
+// console.log(daysUntilBirthday(birth, new Date(2026, 0, 1)));
+
+// 6.4
+
+function yearsText(n) {
+  const lastDigit = n % 10;
+  const lastTwo = n % 100;
+
+  if (lastDigit === 0 || (lastTwo >= 11 && lastTwo <= 19)) {
+    return n + " metų";
+  }
+  return n + " metai";
+}
+
+console.log(yearsText(1));
+console.log(yearsText(5));
+console.log(yearsText(10));
+console.log(yearsText(12));
+console.log(yearsText(21));
+console.log(yearsText(30));
+console.log(yearsText(111));
