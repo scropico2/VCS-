@@ -138,47 +138,47 @@
 
 // // 3.3
 
-// // const stock = 5;
+const stock = 5;
 
-// // function addToCart(quantity) {
-// //   if (!Number.isInteger(quantity)) {
-// //     throw new TypeError("Kiekis turi būti sveikas skaičius");
-// //   }
+function addToCart(quantity) {
+  if (!Number.isInteger(quantity)) {
+    throw new TypeError("Kiekis turi būti sveikas skaičius");
+  }
 
-// //   if (quantity < 1 || quantity > 10) {
-// //     throw new RangeError("Kiekis turi būti nuo 1 iki 10");
-// //   }
+  if (quantity < 1 || quantity > 10) {
+    throw new RangeError("Kiekis turi būti nuo 1 iki 10");
+  }
 
-// //   if (quantity > stock) {
-// //     throw new Error("Sandėlyje yra tik " + stock);
-// //   }
+  if (quantity > stock) {
+    throw new Error("Sandėlyje yra tik " + stock);
+  }
 
-// //   return quantity;
-// // }
+  return quantity;
+}
 
-// // function tryAdd(quantity) {
-// //   try {
-// //     const added = addToCart(quantity);
-// //     return "Prideta: " + added;
-// //   } catch (error) {
-// //     if (error instanceof TypeError) {
-// //       return "Ivesk sveika skaiciu";
-// //     } else if (error instanceof RangeError) {
-// //       return "Pasirink nuo 1 iki 10";
-// //     } else {
-// //       throw error;
-// //     }
-// //   }
-// // }
+function tryAdd(quantity) {
+  try {
+    const added = addToCart(quantity);
+    return "Prideta: " + added;
+  } catch (error) {
+    if (error instanceof TypeError) {
+      return "Ivesk sveika skaiciu";
+    } else if (error instanceof RangeError) {
+      return "Pasirink nuo 1 iki 10";
+    } else {
+      throw error;
+    }
+  }
+}
 
-// // try {
-// //   console.log(tryAdd(3));
-// //   console.log(tryAdd("5"));
-// //   console.log(tryAdd(0));
-// //   console.log(tryAdd(8));
-// // } catch (error) {
-// //   console.log("Kita klaida: " + error.message);
-// // }
+try {
+  console.log(tryAdd(3));
+  console.log(tryAdd("5"));
+  console.log(tryAdd(0));
+  console.log(tryAdd(8));
+} catch (error) {
+  console.log("Kita klaida: " + error.message);
+}
 
 // // 3.4
 // function validationError(field, message) {
@@ -353,23 +353,23 @@
 
 // 6.5
 
-function checkAge(age) {
-  if (age >= 18) {
-    return "Pilnametis";
-  }
-  return "Nepilnametis";
-}
-console.log(checkAge(25));
-console.log(checkAge(12));
-console.log(checkAge(18));
+// function checkAge(age) {
+//   if (age >= 18) {
+//     return "Pilnametis";
+//   }
+//   return "Nepilnametis";
+// }
+// console.log(checkAge(25));
+// console.log(checkAge(12));
+// console.log(checkAge(18));
 
-// 6.7
-function loadSettings(text) {
-  try {
-    return JSON.parse(text);
-  } catch (error) {
-    // nieko nedarome
-  }
-}
-const settings = loadSettings('{ "theme": "dark" }');
-console.log(settings.theme);
+// // 6.7
+// function loadSettings(text) {
+//   try {
+//     return JSON.parse(text);
+//   } catch (error) {
+//     // nieko nedarome
+//   }
+// }
+// const settings = loadSettings('{ "theme": "dark" }');
+// console.log(settings.theme);
