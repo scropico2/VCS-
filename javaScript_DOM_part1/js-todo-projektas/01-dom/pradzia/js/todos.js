@@ -1,0 +1,36 @@
+// todos.js – DUOMENYS (data)
+// Čia saugome užduočių masyvą ir funkcijas, kurios jį keičia.
+// Šis failas NIEKO nežino apie HTML: jokio document, querySelector ar el().
+// Vėlesnėje pamokoje šias funkcijas pakeisime netikru serveriu (localStorage + async).
+
+let todos = [
+  { id: 1, title: "Perskaityti DOM skaidres", done: true },
+  { id: 2, title: "Sukurti užduočių sąrašo maketą", done: false },
+  { id: 3, title: "Pridėti mygtuką „Ištrinti“", done: false },
+];
+
+// Grąžina visas užduotis (jau parašyta)
+function getTodos() {
+  return todos;
+}
+
+// ===== 5 UŽDUOTIS: DUOMENŲ FUNKCIJOS =====
+
+// 5.1 addTodo(title)
+//     Sukurkite objektą { id: Date.now(), title: title, done: false },
+//     įdėkite jį į masyvo galą (push) ir grąžinkite (return).
+function addTodo(title) {
+
+}
+
+// 5.2 toggleTodo(id)
+//     Raskite užduotį pagal id (todos.find) ir pakeiskite done į priešingą reikšmę (!).
+function toggleTodo(id) {
+
+}
+
+// 5.3 deleteTodo(id)
+//     Palikite masyve tik tas užduotis, kurių id NESUTAMPA (todos.filter).
+function deleteTodo(id) {
+
+}

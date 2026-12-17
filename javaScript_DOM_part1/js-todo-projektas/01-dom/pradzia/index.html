@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlik – mano užduotys</title>
+
+  <!-- Normalizatorius (normalize.css) atskirame sluoksnyje, kad Tailwind klasės visada jį perrašytų -->
+  <style>
+    @layer normalize, theme, base, components, utilities;
+    @import url("https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.css")
+      layer(normalize);
+  </style>
+  <!-- Tailwind CSS (Play CDN): mato ir klases, kurias prideda JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Tvarka svarbi: kiekvienas failas naudoja funkcijas iš ankstesnių -->
+  <script src="js/dom.js" defer></script>
+  <script src="js/todos.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <!-- Visą puslapį sukuria JavaScript (kaip React) -->
+  <div id="app"></div>
+</body>
+</html>

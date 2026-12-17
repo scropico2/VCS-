@@ -1,0 +1,50 @@
+// app.js – PROGRAMA (App)
+// Laiko būseną, apdoroja veiksmus ir perpiešia visą puslapį.
+
+const root = document.querySelector("#app");
+
+let hasError = false; // ar rodyti klaidą po forma
+
+// ===== 2 UŽDUOTIS: App ir render =====
+// App() surenka visą puslapį iš komponentų ir grąžina vieną elementą:
+//   <div>                         ← flex flex-col min-h-screen
+//     Header()
+//     <main>                      ← max-w-3xl mx-auto, flex-1
+//       <section>                 ← balta kortelė
+//         <div><h1>Mano užduotys</h1><p>Atlikta: 1 iš 3</p></div>
+//         TodoForm(handleAdd, hasError)
+//         TodoList(todos, handleToggle, handleDelete)
+//       </section>
+//     </main>
+//     Footer()
+//   </div>
+// 2.1 Pradėkite nuo paprasto: grąžinkite div su Footer() ir patikrinkite, ar jis matosi
+// 2.2 Kai parašysite Header, TodoList, TodoForm (3, 4, 6 užduotys) – įdėkite juos čia
+// 2.3 Skaitliukas: kiek užduočių done === true (todos.filter(...).length) iš visų
+function App() {
+  return el("div", { className: "flex flex-col min-h-screen" }, Header(), Footer());
+}
+
+// render() išvalo #app ir įdeda naują App()
+// 2.4 root.textContent = ""; root.append(App());
+function render() {
+  root.textContent = "";
+  root.append(App());
+}
+render();
+
+// ===== 6–7 UŽDUOTIS: veiksmai (handlers) =====
+// Kiekvienas veiksmas pakeičia duomenis (todos.js) ir iškviečia render().
+
+// 6.3 handleAdd(title): jei title tuščias – hasError = true; kitaip hasError = false ir addTodo(title).
+//     Po to render() ir grąžinkite žymeklį į lauką: document.querySelector("#todo-input").focus()
+function handleAdd(title) {}
+
+// 7.1 handleToggle(id): toggleTodo(id) ir render()
+function handleToggle(id) {}
+
+// 7.2 handleDelete(id): deleteTodo(id) ir render()
+function handleDelete(id) {}
+
+// Pirmas piešimas atidarius puslapį (atkomentuokite, kai parašysite render)
+// render();
