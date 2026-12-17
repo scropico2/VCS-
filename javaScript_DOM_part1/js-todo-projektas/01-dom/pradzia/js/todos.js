@@ -20,17 +20,27 @@ function getTodos() {
 //     Sukurkite objektą { id: Date.now(), title: title, done: false },
 //     įdėkite jį į masyvo galą (push) ir grąžinkite (return).
 function addTodo(title) {
-
+  const todo = {
+    id: Date.now(),
+    title: title,
+    done: false,
+  };
+  todos.push(todo);
+  return todo;
 }
 
 // 5.2 toggleTodo(id)
 //     Raskite užduotį pagal id (todos.find) ir pakeiskite done į priešingą reikšmę (!).
 function toggleTodo(id) {
-
+  const todo = todos.find((t) => t.id === id);
+  if (todo) {
+    todo.done = !todo.done;
+  }
 }
 
 // 5.3 deleteTodo(id)
 //     Palikite masyve tik tas užduotis, kurių id NESUTAMPA (todos.filter).
 function deleteTodo(id) {
-
+  todos = todos.filter((t) => t.id !== id);
 }
+console.log(todos);

@@ -90,13 +90,58 @@ function Header() {
 // 4.2 Sudėkite juos į li (flex, items-center, gap, rėmelis)
 // 4.3 Jei todo.done – žalias apskritimas su „✓“, tekstas perbrauktas (line-through) ir pilkas
 // 4.4 Grąžinkite li
-function TodoItem(todo, onToggle, onDelete) {}
+function TodoItem(todo, onToggle, onDelete) {
+  const toggleBtn = el("button", {
+    type: "button",
+    className: "w-6 h-6 rounded-full border border-slate-300 flex items-center justify center text-sm shrink-0",
+    onClick: () => onToggle(todo.id),
+  });
+  const title = el("span", {
+    className: "text-slate-800",
+    textContent: todo.title,
+  });
+  const deleteBtn = el("button", {
+    type: "button",
+    className: "ml-auto text-sm text-slate-500 hover:text-red-600",
+    textContent: "Ištrinti",
+    onClick: () => onDelete(todo.id),
+  });
 
+  if (todo.done) {
+    toggleBtn.textContent = "✓";
+    toggleBtn.classList.remove("border-slate-300");
+    toggleBtn.classList.add("bg-green-500", "border-green-500", "text-white");
+
+    title.classList.remove("text-slate-800");
+    title.classList.add("line-through", "text-slate-400");
+  }
+
+  return el(
+    "li",
+    {
+      className: "flex items-center gap-3 border border-slate-200 rounded-lg p-3 bg-white",
+    },
+    toggleBtn,
+    title,
+    deleteBtn,
+  );
+}
 // TodoList grąžina:
 //   - jei užduočių nėra: <p>Užduočių nėra. Pridėkite pirmą!</p>
 //   - kitaip: <ul> su TodoItem kiekvienai užduočiai (for...of)
-function TodoList(todos, onToggle, onDelete) {}
-
+function TodoList(todos, onToggle, onDelete) {
+  if (todos.length === 0) {
+    return el("p", {
+      className: "text-slate-500 text-center py-6",
+      textContent: "Užduočių nėra. Pridėkite pirmą!",
+    });
+  }
+  const ul = el("ul", { className: "flex flex-col gap-2" });
+  for (const todo of todos) {
+    ul.append(TodoItem(todo, onToggle, onDelete));
+  }
+  return ul;
+}
 // ===== 6 UŽDUOTIS: TodoForm =====
 // HTML atitikmuo:
 //   <div>
@@ -108,4 +153,40 @@ function TodoList(todos, onToggle, onDelete) {}
 //   </div>
 // 6.1 Formai pridėkite onSubmit: (event) => { event.preventDefault(); onAdd(input.value.trim()); }
 // 6.2 Klaidos <p> pridėkite su append tik tada, kai hasError yra true
-function TodoForm(onAdd, hasError) {}
+function TodoForm(onAdd, hasError) {
+  const input = el("input", {
+    id: "todo-input",
+    type: "text",
+    placeholder: "Ką reikia padaryti?",
+    className: "flex-1 min-w-0 border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-600",
+  });
+  const button = el("button", {
+    type: "submit",
+    textContent: "Pridėti",
+    className: "bg-indigo-600 text-white rounded-lg px-4 py-2 hover:bg-indigo-700",
+  });
+  const form = el(
+    "form",
+    {
+      className: "flex gap-3",
+      onSubmit: (event) => {
+        event.preventDefault();
+        onAdd(input.value.trim());
+      },
+    },
+    input,
+    button,
+  );
+  const wrapper = el("div", {}, form);
+
+  if (hasError) {
+    wrapper.append(
+      el("p", {
+        className: "text-red-600 text-sm mt-2",
+        textContent: "Įveskite užduoties pavadinimą.",
+      }),
+    );
+  }
+
+  return wrapper;
+}

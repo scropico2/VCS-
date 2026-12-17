@@ -20,9 +20,22 @@ let hasError = false; // ar rodyti klaidą po forma
 //   </div>
 // 2.1 Pradėkite nuo paprasto: grąžinkite div su Footer() ir patikrinkite, ar jis matosi
 // 2.2 Kai parašysite Header, TodoList, TodoForm (3, 4, 6 užduotys) – įdėkite juos čia
-// 2.3 Skaitliukas: kiek užduočių done === true (todos.filter(...).length) iš visų
+// 2.3 Skaitliukas: kiek užduočių done === tr
 function App() {
-  return el("div", { className: "flex flex-col min-h-screen" }, Header(), Footer());
+  return el(
+    "div",
+    { className: "flex flex-col min-h-screen" },
+    Header(),
+    el(
+      "main",
+      {
+        className: "max-w-3xl mx-auto w-full p-4 flex flex-col gap-4 flex-1",
+      },
+      TodoForm(handleAdd, hasError),
+      TodoList(getTodos(), handleToggle, handleDelete),
+      Footer(),
+    ),
+  );
 }
 
 // render() išvalo #app ir įdeda naują App()
@@ -38,7 +51,16 @@ render();
 
 // 6.3 handleAdd(title): jei title tuščias – hasError = true; kitaip hasError = false ir addTodo(title).
 //     Po to render() ir grąžinkite žymeklį į lauką: document.querySelector("#todo-input").focus()
-function handleAdd(title) {}
+function handleAdd(title) {
+  if (title === "") {
+    hasError = true;
+  } else {
+    hasError = false;
+    addTodo(title);
+  }
+  render();
+  document.querySelector("#todo-input").focus();
+}
 
 // 7.1 handleToggle(id): toggleTodo(id) ir render()
 function handleToggle(id) {}
