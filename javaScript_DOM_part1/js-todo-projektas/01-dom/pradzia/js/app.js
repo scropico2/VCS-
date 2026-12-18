@@ -33,6 +33,12 @@ function App() {
       },
       TodoForm(handleAdd, hasError),
       TodoList(getTodos(), handleToggle, handleDelete),
+      el("button", {
+        type: "button",
+        textContent: "Ištrinti atliktas",
+        className: "mt-4 self-center bg-red-600 text-white rounded-lg px-5 py-2 hover:bg-red-700",
+        onClick: deleteDone,
+      }),
       Footer(),
     ),
   );
@@ -63,10 +69,20 @@ function handleAdd(title) {
 }
 
 // 7.1 handleToggle(id): toggleTodo(id) ir render()
-function handleToggle(id) {}
+function handleToggle(id) {
+  toggleTodo(id);
+  render();
+}
 
 // 7.2 handleDelete(id): deleteTodo(id) ir render()
-function handleDelete(id) {}
+function handleDelete(id) {
+  deleteTodo(id);
+  render();
+}
+function deleteDone() {
+  todos = todos.filter((todo) => !todo.done);
+  render();
+}
 
 // Pirmas piešimas atidarius puslapį (atkomentuokite, kai parašysite render)
 // render();
