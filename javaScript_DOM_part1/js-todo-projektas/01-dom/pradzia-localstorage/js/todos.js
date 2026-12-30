@@ -82,3 +82,23 @@ async function deleteTodo(id) {
   const todos = readCollection(COLLECTION).filter((t) => t.id !== id);
   writeCollection(COLLECTION, todos);
 }
+async function getTodos() {
+  await delay();
+  const user = getCurrentUser();
+  return readCollection("todos").filter((t) => t.userId === user.userId);
+}
+
+async function createTodo(title) {
+  await delay();
+  const user = getCurrentUser();
+  const todos = readCollection("todos");
+  const todo = {
+    id: Date.now(),
+    userId: user.userId,
+    title: title,
+    done: false,
+  };
+  todos.push(todo);
+  writeCollection("todos", todos);
+  return todo;
+}
