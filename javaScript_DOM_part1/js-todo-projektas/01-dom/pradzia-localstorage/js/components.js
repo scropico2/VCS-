@@ -245,3 +245,26 @@ function LoginForm(onLogin, errorMessage) {
   }
   return card;
 }
+
+function RegisterForm(onRegister, errorMessage, onSwitch) {
+  const name = el("input", { type: "text", placeholder: "Simas", className: INPUT_CLASS });
+  const email = el("input", { type: "email", placeholder: "Simastestmail@gmail.com", className: INPUT_CLASS });
+  const password = el("input", { type: "password", placeholder: "bent 6 simboliai", className: INPUT_CLASS });
+
+  const form = el(
+    "form",
+    {
+      className: "flex flex-col gap-4",
+      onSubmit: (event) => {
+        event.preventDefault();
+        onRegister(name.value.trim(), email.value.trim(), password.value);
+      },
+    },
+    el("label", { className: LABEL_CLASS }, "Vardas", name),
+    el("label", { className: LABEL_CLASS }, "El. paštas", email),
+    el("label", { className: LABEL_CLASS }, "Slaptažodis", password),
+    el("button", { type: "submit", className: BUTTON_CLASS, textContent: "Registruotis" }),
+  );
+
+  return AuthCard("Registracija", form, errorMessage, "Jau turite paskyrą? Prisijungti", onSwitch);
+}
