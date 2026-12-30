@@ -1,6 +1,6 @@
 // delay function
 
-function delay(ms = 400) {
+function delay(ms = 800) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 

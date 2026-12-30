@@ -42,7 +42,7 @@ function Footer() {
 // 3.3 Aktyviai nuorodai („Užduotys“) pridėkite kitą spalvą su classList.add
 // 3.4 Sukurkite nuorodą „Prisijungti“ ir viską sudėkite į header → div
 
-function Header() {
+function Header(user, onLogout) {
   const logo = el(
     "a",
     { href: "index.html", className: "text-xl font-bold text-indigo-600" },
@@ -71,6 +71,13 @@ function Header() {
     textContent: "Prisijungti",
     className: "border border-slate-300 rounded-lg px-4 py-2 hover:bg-slate-100",
   });
+  if (user) {
+    login.textContent = "Atsijungti";
+    login.addEventListener("click", (event) => {
+      event.preventDefault();
+      onLogout();
+    });
+  }
   //
   return el(
     "header",
@@ -131,7 +138,10 @@ function TodoItem(todo, onToggle, onDelete) {
 //   - kitaip: <ul> su TodoItem kiekvienai užduočiai (for...of)
 function TodoList(todos, isLoading, onToggle, onDelete) {
   if (isLoading) {
-    return el("p", { textContent: "Kraunama..." });
+    return el("p", {
+      className: "text-slate-500 text-center py-6",
+      textContent: "Kraunama...",
+    });
   }
   if (todos.length === 0) {
     return el("p", {
@@ -192,4 +202,45 @@ function TodoForm(onAdd, hasError) {
   }
 
   return wrapper;
+}
+
+const INPUT_CLASS = "rounded-lg border border-slate-300 px-4 py-3 focus:border-indigo-500 focus:outline-none";
+const LABEL_CLASS = "flex flex-col gap-1 text-sm font-medium";
+
+function LoginForm(onLogin, errorMessage) {
+  const email = el("input", { type: "email", placeholder: "simas249@gmail.com", className: INPUT_CLASS });
+  const password = el("input", { type: "password", className: INPUT_CLASS });
+
+  const form = el(
+    "form",
+    {
+      className: "flex flex-col gap-4",
+      onSubmit: (event) => {
+        event.preventDefault();
+        onLogin(email.value.trim(), password.value);
+      },
+    }, // the settings end here, but el( is still open
+    el("label", { className: LABEL_CLASS }, "El. paštas", email),
+    el("label", { className: LABEL_CLASS }, "Slaptažodis", password),
+    el("button", {
+      type: "submit",
+      className: "rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700",
+      textContent: "Prisijungti",
+    }),
+  ); // el("form") closes here
+  const card = el(
+    "section",
+    { className: "mx-auto max-w-md rounded-2xl bg-white p-6 shadow-md" },
+    el("h1", { className: "mb-6 text-2xl font-bold", textContent: "Prisijungimas" }),
+    form,
+  );
+  if (errorMessage) {
+    card.append(
+      el("p", {
+        className: "mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600",
+        textContent: errorMessage,
+      }),
+    );
+  }
+  return card;
 }
