@@ -9,7 +9,7 @@ async function login(email, password) {
   if (!user) {
     throw new Error("Neteisingas el.paštas arba slaptažodis");
   }
-  const payload = { userID: user.id, name: user.name };
+  const payload = { userId: user.id, name: user.name };
   return btoa(JSON.stringify(payload));
 }
 

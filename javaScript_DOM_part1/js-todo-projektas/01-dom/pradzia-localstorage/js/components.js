@@ -66,23 +66,24 @@ function Header(user, onLogout) {
     nav.append(a);
   }
   //
-  const login = el("a", {
-    href: "#",
-    textContent: "Prisijungti",
-    className: "border border-slate-300 rounded-lg px-4 py-2 hover:bg-slate-100",
-  });
+  const right = el("div", { className: "flex items-center gap-3" });
+
   if (user) {
-    login.textContent = "Atsijungti";
-    login.addEventListener("click", (event) => {
-      event.preventDefault();
-      onLogout();
-    });
+    right.append(
+      el("span", { textContent: user.name }),
+      el("button", {
+        type: "button",
+        textContent: "Atsijungti",
+        className: "border border-slate-300 rounded-lg px-4 py-2 hover:bg-slate-100",
+        onClick: onLogout,
+      }),
+    );
   }
   //
   return el(
     "header",
     { className: "bg-white shadow" },
-    el("div", { className: "max-w-3xl mx-auto flex justify-between items-center p-4" }, logo, nav, login),
+    el("div", { className: "max-w-3xl mx-auto flex justify-between items-center p-4" }, logo, nav, right),
   );
 }
 
